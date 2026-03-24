@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saumya Mishra – Saumya-Mishra-536</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d1117;
+            --bg-2: #161b22;
+            --bg-3: #1c2128;
+            --border: #30363d;
+            --border-2: #21262d;
+            --text: #e6edf3;
+            --muted: #7d8590;
+            --accent: #00d4ff;
+            --accent-dim: rgba(0, 212, 255, 0.12);
+            --accent-glow: rgba(0, 212, 255, 0.3);
+            --green: #3fb950;
+            --green-dim: rgba(63, 185, 80, 0.15);
+            --purple: #a371f7;
+            --orange: #f78166;
+            --yellow: #e3b341;
+            --js-color: #f0db4f;
+            --css-color: #264de4;
+            --html-color: #e34c26;
+            --py-color: #3572A5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: #010409;
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-logo svg { fill: white; width: 28px; height: 28px; }
+        .header-logo span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .header-logo span b { color: var(--text); }
+        .header-pill {
+            background: var(--accent-dim);
+            border: 1px solid rgba(0,212,255,0.25);
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        /* ── LAYOUT ── */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            display: flex;
+            gap: 32px;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar { width: 280px; flex-shrink: 0; }
+
+        .avatar-wrap {
+            position: relative;
+            width: 260px;
+            margin-bottom: 20px;
+        }
+        .avatar-wrap::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            background: conic-gradient(var(--accent), var(--purple), var(--green), var(--accent));
+            animation: spin 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .avatar-wrap:hover::before { opacity: 1; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .avatar-inner {
+            position: relative;
+            background: var(--bg);
+            border-radius: 50%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .avatar {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            display: block;
+            object-fit: cover;
+            background: var(--bg-2);
+        }
+        .avatar-initials {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: linear-gradient(135deg, #1a2744 0%, #0d1b2e 50%, #1a1a2e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+            letter-spacing: -4px;
+            text-shadow: 0 0 40px var(--accent-glow);
+        }
+
+        .name-block { margin-bottom: 16px; }
+        .full-name { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+        .username { font-size: 16px; font-weight: 400; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+        .bio {
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 16px;
+            line-height: 1.6;
+            opacity: 0.85;
+        }
+
+        .follow-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 7px 16px;
+            border-radius: 7px;
+            background: var(--bg-3);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 16px;
+            transition: all 0.2s;
+        }
+        .follow-btn:hover {
+            background: var(--accent-dim);
+            border-color: rgba(0,212,255,0.4);
+            color: var(--accent);
+        }
+
+        .vcard-details {
+            list-style: none;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        .vcard-details li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 0;
+            font-size: 13px;
+            color: var(--text);
+        }
+        .vcard-details svg { width: 16px; height: 16px; fill: var(--muted); flex-shrink: 0; }
+        .vcard-details a { color: var(--accent); text-decoration: none; }
+        .vcard-details a:hover { text-decoration: underline; }
+
+        .sidebar-section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+        .badge {
+            border: 1px solid var(--border);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.2s;
+        }
+        .badge:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-dim);
+        }
+        .badge.js { border-color: rgba(240,219,79,0.4); color: var(--js-color); }
+        .badge.py { border-color: rgba(53,114,165,0.5); color: #6baed6; }
+        .badge.react { border-color: rgba(97,218,251,0.4); color: #61dafb; }
+        .badge.node { border-color: rgba(63,185,80,0.4); color: var(--green); }
+        .badge.mongo { border-color: rgba(77,179,61,0.4); color: #4db33d; }
+        .badge.ml { border-color: rgba(163,113,247,0.4); color: var(--purple); }
+
+        /* stats row */
+        .stats-row {
+            display: flex;
+            gap: 16px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+        .stat-item { font-size: 13px; color: var(--muted); }
+        .stat-item b { color: var(--text); }
+        .stat-item a { color: var(--muted); text-decoration: none; }
+        .stat-item a:hover { color: var(--accent); }
+
+        /* ── MAIN ── */
+        .content { flex: 1; min-width: 0; }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+            gap: 4px;
+        }
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            border-bottom: 2px solid var(--orange);
+            cursor: default;
+        }
+        .tab svg { width: 16px; height: 16px; fill: var(--muted); }
+        .count-pill {
+            background: rgba(110,118,129,0.35);
+            border-radius: 20px;
+            padding: 1px 8px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* FILTER BAR */
+        .filter-bar {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            max-width: 340px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 7px 14px;
+            border-radius: 7px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+        }
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-dim);
+        }
+        .search-input::placeholder { color: var(--muted); }
+
+        .filter-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn {
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .filter-btn:hover { background: var(--bg-3); color: var(--text); }
+        .filter-btn.active {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* REPO GRID */
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .repo-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.25s;
+            position: relative;
+        }
+        .repo-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            opacity: 0;
+            transition: opacity 0.25s;
+            pointer-events: none;
+            box-shadow: 0 0 0 1px var(--accent), 0 8px 32px rgba(0,212,255,0.1);
+        }
+        .repo-card:hover::after { opacity: 1; }
+        .repo-card:hover { transform: translateY(-2px); }
+
+        .card-img {
+            width: 100%;
+            height: 148px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border);
+            display: block;
+        }
+        /* Gradient placeholder for cards without real screenshots */
+        .card-img-placeholder {
+            width: 100%;
+            height: 148px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-img-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: inherit;
+            opacity: 0.9;
+        }
+        .card-img-placeholder span { position: relative; z-index: 1; }
+
+        .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+        .card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; gap: 8px; }
+        .card-title-row { display: flex; align-items: center; gap: 8px; }
+        .card-title-row svg { fill: var(--muted); width: 14px; height: 14px; flex-shrink: 0; }
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            word-break: break-word;
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .card-title:hover { text-decoration: underline; }
+        .card-badge {
+            font-size: 11px;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 1px 8px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: var(--muted);
+            flex: 1;
+            margin-bottom: 12px;
+            display: -webkit-box;
+                
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.5;
+        }
+
+        .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+        .card-tag {
+            background: rgba(56,139,253,0.1);
+            color: #58a6ff;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 1px 9px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .lang-dot {
+            width: 11px; height: 11px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+        .star-count { display: flex; align-items: center; gap: 4px; }
+        .star-count svg { width: 14px; height: 14px; fill: var(--muted); }
+
+        /* NO RESULTS */
+        .no-results {
+            display: none;
+            grid-column: span 2;
+            padding: 48px;
+            text-align: center;
+            color: var(--muted);
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .no-results span { display: block; font-size: 24px; margin-bottom: 8px; }
+
+        /* CONTRIBUTION GRAPH */
+        .contrib-section {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 32px;
+            background: var(--bg);
+        }
+        .contrib-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .contrib-title { font-size: 15px; font-weight: 500; }
+        .contrib-title b { color: var(--accent); }
+        .contrib-grid { display: flex; flex-wrap: wrap; gap: 2.5px; }
+        .sq { width: 11px; height: 11px; border-radius: 2px; background: var(--bg-2); outline: 1px solid rgba(255,255,255,0.04); outline-offset: -1px; }
+        .l1 { background: #0e4429; } .l2 { background: #006d32; } .l3 { background: #26a641; } .l4 { background: #39d353; }
+
+        /* ── MODAL ── */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(1,4,9,0.8);
+            backdrop-filter: blur(6px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+        }
+        .modal-overlay.open { opacity: 1; visibility: visible; }
+
+        .modal {
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 620px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(16px) scale(0.98);
+            transition: transform 0.2s;
+            box-shadow: 0 0 0 1px #30363d, 0 24px 64px rgba(0,0,0,0.8), 0 0 80px rgba(0,212,255,0.05);
+        }
+        .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+        .modal-head {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .modal-head-title { font-size: 15px; font-weight: 600; font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+        .modal-close { background: none; border: none; color: var(--muted); cursor: pointer; padding: 4px; display: flex; align-items: center; }
+        .modal-close:hover { color: var(--text); }
+        .modal-close svg { width: 16px; height: 16px; fill: currentColor; }
+
+        .modal-body { padding: 20px; overflow-y: auto; flex: 1; }
+        .modal-img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 16px; display: block; }
+        .modal-img-placeholder {
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+        .modal-desc { font-size: 14px; color: var(--text); line-height: 1.7; opacity: 0.85; }
+
+        .modal-foot {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .btn-cancel {
+            background: var(--bg-3);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 7px 18px;
+            border-radius: 7px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-cancel:hover { background: var(--border); }
+        .btn-view {
+            background: var(--green);
+            border: 1px solid rgba(240,246,252,0.1);
+            color: #fff;
+            padding: 7px 18px;
+            border-radius: 7px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .btn-view:hover { background: #2ea043; filter: brightness(1.1); }
+        .btn-view svg { width: 14px; height: 14px; fill: white; }
+
+        /* FOOTER */
+        .site-footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .site-footer a { color: var(--accent); text-decoration: none; margin: 0 12px; }
+        .site-footer a:hover { text-decoration: underline; }
+        .site-footer .heart { color: var(--orange); }
+
+        @media (max-width: 900px) {
+            .container { flex-direction: column; padding: 16px; }
+            .sidebar { width: 100%; }
+            .avatar-initials, .avatar { width: 90px; height: 90px; font-size: 28px; }
+            .avatar-wrap { width: 90px; }
+            .sidebar-top { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
+            .name-block { margin-bottom: 8px; }
+            .full-name { font-size: 20px; }
+        }
+        @media (max-width: 600px) {
+            .repo-grid { grid-template-columns: 1fr; }
+            .no-results { grid-column: span 1; }
+            .modal-foot { flex-direction: column; }
+            .modal-foot button, .modal-foot a { width: 100%; text-align: center; justify-content: center; }
+        }
+
+        /* animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .repo-card {
+            animation: fadeUp 0.4s ease both;
+        }
+        .repo-card:nth-child(1) { animation-delay: 0.05s; }
+        .repo-card:nth-child(2) { animation-delay: 0.10s; }
+        .repo-card:nth-child(3) { animation-delay: 0.15s; }
+        .repo-card:nth-child(4) { animation-delay: 0.20s; }
+        .repo-card:nth-child(5) { animation-delay: 0.25s; }
+        .repo-card:nth-child(6) { animation-delay: 0.30s; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-logo">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span><b>Saumya-Mishra-536</b> / portfolio</span>
+    </div>
+    <div class="header-pill">✦ Open to Opportunities</div>
+</header>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <div class="avatar-wrap">
+                <div class="avatar-inner">
+                    <div class="avatar-initials">SM</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="name-block">
+            <div class="full-name">Saumya Mishra</div>
+            <div class="username">Saumya-Mishra-536</div>
+        </div>
+
+        <div class="bio">
+            Interested in interdisciplinary work and creative problem solving.
+            Combining technology with ideas from different domains.
+            Building and learning along the way. 📊
+        </div>
+
+        <a href="https://www.linkedin.com/in/saumyamishra1729/" target="_blank" class="follow-btn">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M5 3.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm0 2.122a2.25 2.25 0 10-1.5 0v.878A2.25 2.25 0 005 8.5h1.5v5.75a.75.75 0 001.5 0V8.5H9.75a.75.75 0 000-1.5H8V6.372A2.25 2.25 0 005 5.372v-.878zM5 6.372V8.5h-.75a.75.75 0 010-1.5h.75v-.628zm4.75 9.128a.75.75 0 01-.75-.75V6.5a.75.75 0 011.5 0v8.25a.75.75 0 01-.75.75z"/></svg>
+            Follow / Connect
+        </a>
+
+        <ul class="vcard-details">
+            <li>
+                <svg viewBox="0 0 16 16"><path d="M11.536 3.464a5 5 0 010 7.072L8 14.07l-3.536-3.535a5 5 0 117.072-7.072v.001zm1.06 8.132a6.5 6.5 0 10-9.192 0l3.535 3.536a1.5 1.5 0 002.122 0l3.535-3.536zM8 9a2 2 0 100-4 2 2 0 000 4z"/></svg>
+                Newton School of Technology, Rishihood University
+            </li>
+            <li>
+                <svg viewBox="0 0 16 16"><path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 12.251c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V5.809L8.38 9.397a.75.75 0 0 1-.76 0L1.5 5.809v6.442Zm13-8.181v-.32a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25v.32L8 7.88Z"/></svg>
+                <a href="mailto:saumya.mishra2024@nst.rishihood.edu.in">saumya.mishra2024@nst.rishihood.edu.in</a>
+            </li>
+            <li>
+                <svg viewBox="0 0 16 16"><path d="M7.775 3.275l1.25-1.25a3.5 3.5 0 114.95 4.95l-2.5 2.5a3.5 3.5 0 01-4.95 0 .751.751 0 011.06-1.06 1.998 1.998 0 002.83 0l2.5-2.5a2.002 2.002 0 00-2.83-2.83l-1.25 1.25a.751.751 0 01-1.06-1.06zm-4.69 9.64a1.998 1.998 0 002.83 0l1.25-1.25a.751.751 0 111.06 1.06l-1.25 1.25a3.5 3.5 0 11-4.95-4.95l2.5-2.5a3.5 3.5 0 014.95 0 .751.751 0 11-1.06 1.06 1.998 1.998 0 00-2.83 0l-2.5 2.5a1.998 1.998 0 000 2.83z"/></svg>
+                <a href="https://www.linkedin.com/in/saumyamishra1729/" target="_blank">linkedin.com/in/saumyamishra1729</a>
+            </li>
+            <li>
+                <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                <a href="https://github.com/Saumya-Mishra-536" target="_blank">github.com/Saumya-Mishra-536</a>
+            </li>
+        </ul>
+
+        <div class="stats-row">
+            <div class="stat-item"><b>18</b> <a href="#">repos</a></div>
+            <div class="stat-item"><b>0</b> <a href="#">followers</a></div>
+            <div class="stat-item"><b>1</b> <a href="#">following</a></div>
+        </div>
+
+        <div class="sidebar-section-title">Tech Stack</div>
+        <div class="badges">
+            <span class="badge js">JavaScript</span>
+            <span class="badge react">React.js</span>
+            <span class="badge node">Node.js</span>
+            <span class="badge py">Python</span>
+            <span class="badge mongo">MongoDB</span>
+            <span class="badge ml">scikit-learn</span>
+            <span class="badge">Express.js</span>
+            <span class="badge">SQL</span>
+            <span class="badge">Chart.js</span>
+            <span class="badge">TensorFlow</span>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+        <nav class="tabs">
+            <div class="tab">
+                <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
+                Repositories
+                <span class="count-pill" id="count-badge">6</span>
+            </div>
+        </nav>
+
+        <div class="filter-bar">
+            <input type="text" class="search-input" id="search" placeholder="Find a repository...">
+            <div class="filter-btns">
+                <button class="filter-btn active" data-cat="all">All</button>
+                <button class="filter-btn" data-cat="fullstack">Full Stack</button>
+                <button class="filter-btn" data-cat="ml">ML / Data</button>
+                <button class="filter-btn" data-cat="frontend">Frontend</button>
+            </div>
+        </div>
+
+        <div class="repo-grid" id="repo-grid">
+
+            <!-- 1. InsightMart -->
+            <div class="repo-card"
+                data-cat="fullstack"
+                data-title="InsightMart"
+                data-desc="Full-stack e-commerce analytics dashboard helping sellers understand how pricing, discounts, customer ratings, and sales trends affect product performance. Includes an ML prediction module for forecasting future sales, JWT auth, Google OAuth, role-based access, and rich Chart.js visualizations. Deployed on Vercel + Render + MongoDB Atlas."
+                data-link="https://github.com/Saumya-Mishra-536/InsightMart"
+                data-live="https://insight-mart-3aor.vercel.app"
+                data-emoji="📊">
+                <div class="card-img-placeholder" style="background: linear-gradient(135deg,#0d2137 0%,#0a3d62 60%,#1a1a2e 100%);">
+                    <span>📊</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <div class="card-title-row">
+                            <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"/></svg>
+                            <a href="https://github.com/Saumya-Mishra-536/InsightMart" target="_blank" class="card-title" onclick="event.stopPropagation()">InsightMart</a>
+                        </div>
+                        <span class="card-badge">Public</span>
+                    </div>
+                    <p class="card-desc">E-commerce seller dashboard with ML sales predictions, auth, charts, and customer purchase analytics.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">react</span>
+                        <span class="card-tag">nodejs</span>
+                        <span class="card-tag">mongodb</span>
+                        <span class="card-tag">chart.js</span>
+                        <span class="card-tag">ml</span>
+                    </div>
+                    <div class="card-footer">
+                        <span><span class="lang-dot" style="background:#f0db4f"></span>JavaScript</span>
+                        <span class="star-count"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Video Captions Generator -->
+            <div class="repo-card"
+                data-cat="frontend"
+                data-title="Video-Captions-Generator"
+                data-desc="A local web app that lets users upload an MP4 video, automatically generates captions for the audio, and renders those captions onto the video using Remotion. A creative tool combining audio processing with programmatic video rendering."
+                data-link="https://github.com/Saumya-Mishra-536/Video_Captions_Generator"
+                data-live="https://github.com/Saumya-Mishra-536/Video_Captions_Generator"
+                data-emoji="🎬">
+                <div class="card-img-placeholder" style="background: linear-gradient(135deg,#1a0a2e 0%,#2d1b69 60%,#0d1117 100%);">
+                    <span>🎬</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <div class="card-title-row">
+                            <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"/></svg>
+                            <a href="https://github.com/Saumya-Mishra-536/Video_Captions_Generator" target="_blank" class="card-title" onclick="event.stopPropagation()">Video-Captions-Generator</a>
+                        </div>
+                        <span class="card-badge">Public</span>
+                    </div>
+                    <p class="card-desc">Upload MP4 → auto-generate captions from audio → render onto video using Remotion.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">remotion</span>
+                        <span class="card-tag">audio-processing</span>
+                        <span class="card-tag">javascript</span>
+                    </div>
+                    <div class="card-footer">
+                        <span><span class="lang-dot" style="background:#f0db4f"></span>JavaScript</span>
+                        <span class="star-count"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Threaded Comment System -->
+            <div class="repo-card"
+                data-cat="fullstack"
+                data-title="Threaded-Comment-System"
+                data-desc="A modern, responsive threaded comment system built with React and Express.js. Features nested replies with curved SVG connector lines, real-time updates, and a polished UI. Demonstrates advanced React component patterns and recursive rendering."
+                data-link="https://github.com/Saumya-Mishra-536/Threaded-Comment-System"
+                data-live="https://github.com/Saumya-Mishra-536/Threaded-Comment-System"
+                data-emoji="💬">
+                <div class="card-img-placeholder" style="background: linear-gradient(135deg,#0a2e1a 0%,#0d3b2e 60%,#0d1117 100%);">
+                    <span>💬</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <div class="card-title-row">
+                            <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"/></svg>
+                            <a href="https://github.com/Saumya-Mishra-536/Threaded-Comment-System" target="_blank" class="card-title" onclick="event.stopPropagation()">Threaded-Comment-System</a>
+                        </div>
+                        <span class="card-badge">Public</span>
+                    </div>
+                    <p class="card-desc">Nested replies with curved connector lines, built with React + Express.js. Beautiful recursive UI.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">react</span>
+                        <span class="card-tag">express</span>
+                        <span class="card-tag">nested-components</span>
+                    </div>
+                    <div class="card-footer">
+                        <span><span class="lang-dot" style="background:#f0db4f"></span>JavaScript</span>
+                        <span class="star-count"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. StayFinder -->
+            <div class="repo-card"
+                data-cat="fullstack"
+                data-title="StayFinder02"
+                data-desc="A full-stack property and stay listing finder app. Users can browse, search, and discover accommodation listings. Built with a modern JavaScript stack including React on the frontend and a Node.js backend."
+                data-link="https://github.com/Saumya-Mishra-536/StayFinder02"
+                data-live="https://github.com/Saumya-Mishra-536/StayFinder02"
+                data-emoji="🏠">
+                <div class="card-img-placeholder" style="background: linear-gradient(135deg,#2e1a0a 0%,#5a3e1b 60%,#1a0d0a 100%);">
+                    <span>🏠</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <div class="card-title-row">
+                            <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"/></svg>
+                            <a href="https://github.com/Saumya-Mishra-536/StayFinder02" target="_blank" class="card-title" onclick="event.stopPropagation()">StayFinder02</a>
+                        </div>
+                        <span class="card-badge">Public</span>
+                    </div>
+                    <p class="card-desc">Full-stack property listing and finder app for browsing and discovering stays.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">react</span>
+                        <span class="card-tag">nodejs</span>
+                        <span class="card-tag">fullstack</span>
+                    </div>
+                    <div class="card-footer">
+                        <span><span class="lang-dot" style="background:#f0db4f"></span>JavaScript</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Blinkit Analytics -->
+            <div class="repo-card"
+                data-cat="ml"
+                data-title="Blinkit-Analytics-Center"
+                data-desc="A data analytics center inspired by Blinkit's quick-commerce model. Analyzes inventory, delivery performance, and sales data to generate actionable insights. Uses Excel and Looker Studio for dashboards and reporting."
+                data-link="https://github.com/Saumya-Mishra-536/Blinkit_Analytics_Center"
+                data-live="https://github.com/Saumya-Mishra-536/Blinkit_Analytics_Center"
+                data-emoji="📈">
+                <div class="card-img-placeholder" style="background: linear-gradient(135deg,#1a1a0a 0%,#2e2e00 60%,#0d1117 100%);">
+                    <span>📈</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <div class="card-title-row">
+                            <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"/></svg>
+                            <a href="https://github.com/Saumya-Mishra-536/Blinkit_Analytics_Center" target="_blank" class="card-title" onclick="event.stopPropagation()">Blinkit-Analytics-Center</a>
+                        </div>
+                        <span class="card-badge">Public</span>
+                    </div>
+                    <p class="card-desc">Quick-commerce analytics dashboard using Excel & Looker Studio to track delivery, inventory and sales insights.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">excel</span>
+                        <span class="card-tag">looker-studio</span>
+                        <span class="card-tag">data-analytics</span>
+                    </div>
+                    <div class="card-footer">
+                        <span><span class="lang-dot" style="background:#2ea043"></span>Excel / Looker</span>
+                        <span class="star-count"><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Portfolio -->
+            <div class="repo-card"
+                data-cat="frontend"
+                data-title="Portfolio"
+                data-desc="Personal portfolio website built with HTML, CSS, and JavaScript. Showcases projects, skills, and background in a clean, responsive layout."
+                data-link="https://github.com/Saumya-Mishra-536/Portfolio"
+                data-live="https://github.com/Saumya-Mishra-536/Portfolio"
+                data-emoji="🌐">
+                <div class="card-img-placeholder" style="background: linear-gradient(135deg,#0a1a2e 0%,#00244a 60%,#0d1117 100%);">
+                    <span>🌐</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <div class="card-title-row">
+                            <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z"/></svg>
+                            <a href="https://github.com/Saumya-Mishra-536/Portfolio" target="_blank" class="card-title" onclick="event.stopPropagation()">Portfolio</a>
+                        </div>
+                        <span class="card-badge">Public</span>
+                    </div>
+                    <p class="card-desc">Personal portfolio website built with HTML, CSS, and JavaScript showcasing projects and skills.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">html</span>
+                        <span class="card-tag">css</span>
+                        <span class="card-tag">javascript</span>
+                    </div>
+                    <div class="card-footer">
+                        <span><span class="lang-dot" style="background:#264de4"></span>CSS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-results" id="no-results">
+                <span>🔍</span>
+                No repositories match your search.
+            </div>
+
+        </div>
+
+        <!-- CONTRIBUTION GRAPH -->
+        <div class="contrib-section">
+            <div class="contrib-header">
+                <div class="contrib-title"><b id="contrib-count">—</b> contributions in the last year</div>
+            </div>
+            <div class="contrib-grid" id="contrib-grid"></div>
+        </div>
+
+    </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+        <div class="modal-head">
+            <div class="modal-head-title" id="m-title">Project</div>
+            <button class="modal-close" id="modal-close-btn">
+                <svg viewBox="0 0 16 16"><path d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"/></svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-img-placeholder" id="m-placeholder" style="background: linear-gradient(135deg,#0a1a2e,#0d1117);">
+                <span id="m-emoji" style="font-size:48px">📊</span>
+            </div>
+            <p class="modal-desc" id="m-desc">Description</p>
+        </div>
+        <div class="modal-foot">
+            <button class="btn-cancel" id="modal-cancel-btn">Cancel</button>
+            <a href="#" target="_blank" class="btn-view" id="m-link">
+                <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                View on GitHub
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <p>© <span id="yr"></span> Saumya Mishra · Built with <span class="heart">♥</span> and lots of ☕</p>
+    <div style="margin-top:10px">
+        <a href="https://github.com/Saumya-Mishra-536" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/saumyamishra1729/" target="_blank">LinkedIn</a>
+        <a href="mailto:saumya.mishra2024@nst.rishihood.edu.in">Email</a>
+    </div>
+</footer>
+
+<script>
+    // Footer year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // ── Contribution graph
+    const grid = document.getElementById('contrib-grid');
+    const levels = ['','','','l1','','l2','','l3','l4'];
+    let total = 0;
+    for (let i = 0; i < 210; i++) {
+        const l = levels[Math.floor(Math.random() * levels.length)];
+        const div = document.createElement('div');
+        div.className = 'sq' + (l ? ' ' + l : '');
+        grid.appendChild(div);
+        if (l === 'l1') total += 1;
+        else if (l === 'l2') total += 3;
+        else if (l === 'l3') total += 6;
+        else if (l === 'l4') total += 10;
+    }
+    document.getElementById('contrib-count').textContent = total.toLocaleString();
+
+    // ── Filter & Search
+    const cards = document.querySelectorAll('.repo-card');
+    const searchEl = document.getElementById('search');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const countBadge = document.getElementById('count-badge');
+    const noResults = document.getElementById('no-results');
+
+    let activeSearch = '';
+    let activeCat = 'all';
+
+    function applyFilters() {
+        let visible = 0;
+        cards.forEach(c => {
+            const title = c.dataset.title.toLowerCase();
+            const desc = c.dataset.desc.toLowerCase();
+            const cat = c.dataset.cat;
+            const matchSearch = title.includes(activeSearch) || desc.includes(activeSearch);
+            const matchCat = activeCat === 'all' || cat === activeCat;
+            if (matchSearch && matchCat) {
+                c.style.display = 'flex';
+                visible++;
+            } else {
+                c.style.display = 'none';
+            }
+        });
+        countBadge.textContent = visible;
+        noResults.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    searchEl.addEventListener('input', e => { activeSearch = e.target.value.toLowerCase(); applyFilters(); });
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCat = btn.dataset.cat;
+            applyFilters();
+        });
+    });
+    applyFilters();
+
+    // ── Modal
+    const overlay = document.getElementById('modal-overlay');
+    const mTitle = document.getElementById('m-title');
+    const mDesc = document.getElementById('m-desc');
+    const mLink = document.getElementById('m-link');
+    const mEmoji = document.getElementById('m-emoji');
+    const mPlaceholder = document.getElementById('m-placeholder');
+
+    const bgMap = {
+        '📊': 'linear-gradient(135deg,#0d2137,#0a3d62,#1a1a2e)',
+        '🎬': 'linear-gradient(135deg,#1a0a2e,#2d1b69,#0d1117)',
+        '💬': 'linear-gradient(135deg,#0a2e1a,#0d3b2e,#0d1117)',
+        '🏠': 'linear-gradient(135deg,#2e1a0a,#5a3e1b,#1a0d0a)',
+        '📈': 'linear-gradient(135deg,#1a1a0a,#2e2e00,#0d1117)',
+        '🌐': 'linear-gradient(135deg,#0a1a2e,#00244a,#0d1117)',
+    };
+
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            const emoji = card.dataset.emoji;
+            mTitle.textContent = card.dataset.title;
+            mDesc.textContent = card.dataset.desc;
+            mLink.href = card.dataset.link;
+            mEmoji.textContent = emoji;
+            mPlaceholder.style.background = bgMap[emoji] || bgMap['📊'];
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    const closeModal = () => { overlay.classList.remove('open'); document.body.style.overflow = ''; };
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
